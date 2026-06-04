@@ -20,6 +20,15 @@ INSTALLED_APPS = [
     'face.apps.FaceConfig',
 ]
 
+AUTHENTICATION_BACKENDS = [
+    'face.backends.EmailBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'login'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

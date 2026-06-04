@@ -15,6 +15,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from face.forms import EmailAdminAuthenticationForm
+
+admin.site.login_form = EmailAdminAuthenticationForm
 
 urlpatterns = [
     path('admin/', admin.site.urls),
